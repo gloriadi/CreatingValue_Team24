@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description:
     'Studio 24: discover everyday fashion, explore our clothing collection and learn about our Click & Collect service. A fictional clothing store created for a university project.',
-
+}
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={hanken.variable}>
