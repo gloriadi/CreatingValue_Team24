@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+const CLINIC_IMAGE = 'studio24-store'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -92,10 +92,10 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/clinics" label="Repair clinic" current={clinic.name} />
+      <ParentLink href="/clinics" label="Click & Collect" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
+        intro="Choose a collection date to visit our store"
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />
@@ -118,12 +118,12 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About Click & Collect</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a time slot</h2>
+            <h2 id="book" className="text-2xl">Choose a collection time</h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">
                 <p>There are no upcoming time slots yet. Check back soon.</p>

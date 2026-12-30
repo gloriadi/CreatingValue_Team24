@@ -1,4 +1,4 @@
-// The seed: puts the Campus Cycle example content into a new site's database, so the site has real
+// The seed: puts the Studio 24 example content into a new site's database, so the site has real
 // pages and images to show from its very first day.
 //
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
@@ -34,7 +34,7 @@ import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
-// true: a new site starts with the Campus Cycle example. Set it to false before your first deploy to
+// true: a new site starts with the Studio 24 example. Set it to false before your first deploy to
 // start from an empty site (only the first editor is created) and add your own content in /admin. After
 // your first deploy, changing it changes nothing: delete the example records in /admin instead (they
 // do not come back).
@@ -46,127 +46,103 @@ const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
 // The alt text describes each photo for people who cannot see it (a screen reader reads it out), so it
 // says what is in the picture, not just "a photo".
 const IMAGES = [
-  // The home page's picture.
   {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
-  },
-  // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
-  {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
+    filename: 'studio24-store.png',
+    alt: 'Interior of a clothing boutique with clothing racks, folded jeans and natural light.',
   },
 ] as const
 
-// Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
-// the licence, with links where that is possible. The about page ends with these lines (the same facts
-// as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-}
-const CC_BY_SA_4 = {
-  licence: 'CC BY-SA 4.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-}
-const PHOTO_CREDITS = [
-  {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
-    ...CC_BY_SA_4,
-  },
-  {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
-  },
-]
-
 export const PAGES = [
   {
-    title: 'Campus Cycle',
+    title: 'Studio 24',
     slug: 'home',
-    // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
     intro:
-      'Campus Cycle is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
-    // No body: everything else on the home page comes from its own record: the clinic, and the pricing
-    // rule from the Site facts global.
+      'Discover our collection of everyday fashion. Find clothes that match your style and reserve your favourite items for collection in store.',
   },
   {
-    title: 'About Campus Cycle',
+    title: 'About Studio 24',
     slug: 'about',
-    intro: 'Who we are, what we do and where to find us.',
+    intro: 'Get to know our store and discover a simpler way to shop.',
     body: richText([
       {
         paragraph:
-          'Campus Cycle is a fictional bicycle repair service at a college. Two staff members run it.',
+          'Studio 24 is a fictional clothing store focused on everyday fashion. Our aim is to offer a simple and convenient shopping experience.',
       },
-      { heading: 'Checks and repairs' },
-      // No times here: the clinic's own page shows them from its record, once it is open.
+      { heading: 'Our collection' },
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph:
+          'Our collection focuses on versatile clothing for different styles and occasions.',
+      },
+      { heading: 'Click & Collect' },
+      {
+        paragraph:
+          'Customers will be able to reserve their favourite items online and collect them at our physical store without paying online.',
       },
       { heading: 'Where to find us' },
-      // A link, not the address: the Contact page shows the place from the Site facts global.
-      { paragraph: ['See the ', { text: 'Contact page', url: '/contact' }, '.'] },
-      { heading: 'Photo credits' },
-      { paragraph: 'The photos on this site come from Wikimedia Commons:' },
       {
-        list: PHOTO_CREDITS.map((credit) => [
-          { text: credit.title, url: credit.page },
-          ` by ${credit.photographer}, licence `,
-          { text: credit.licence, url: credit.licenceUrl },
-        ]),
+        paragraph: [
+          'See the ',
+          { text: 'Contact page', url: '/contact' },
+          ' for our location and contact information.',
+        ],
       },
-      { paragraph: 'Each photo was resized from the original and is shared under its own licence, as listed.' },
+      { heading: 'Photo credits' },
+      {
+        paragraph:
+          'The Studio 24 store image was generated using AI for this university project.',
+      },
     ]),
   },
   {
     title: 'Contact',
     slug: 'contact',
-    intro: 'Questions about the repair clinic? Send us an e-mail.',
-    // Prose only: the Contact page shows the e-mail address and the place from the Site facts global.
+    intro: 'Have questions about our products or Click & Collect service?',
     body: richText([
-      { paragraph: 'There is no contact form on this site: send an e-mail instead.' },
       {
         paragraph:
-          'This site is a practice project, so the e-mail address above is not a real one: it ends in .example, a name set aside for examples, and nothing sent to it arrives anywhere.',
+          'There is no contact form on this site. Our contact details are for demonstration purposes only.',
+      },
+      {
+        paragraph:
+          'Studio 24 is a fictional clothing store created for a university project. The email address is for demonstration purposes only and does not receive messages.',
       },
     ]),
   },
-  // When you add a field to the booking form or switch on analytics, change this page in /admin too:
-  // the seed never changes a page that exists.
   {
     title: 'Privacy',
     slug: 'privacy',
-    intro: 'What this site keeps about you, why, who can see it and for how long.',
+    intro:
+      'Information about the data stored on our website, how it is used and who can access it.',
     body: richText([
-      { heading: 'What the booking form saves' },
+      { heading: 'What the reservation form saves' },
       {
         paragraph:
-          'When you book a time slot, the site saves your name, your e-mail address, the time slot you chose and your note, if you wrote one. It saves them to hold your place.',
+          'When you make a collection reservation, the website saves your name, e-mail address, selected collection time and any additional notes you provide. This information is used to manage your reservation.',
       },
       { heading: 'Who can see it' },
       {
         paragraph:
-          "Only the site's editors, who log in to /admin. If you have an account on this site, you can also see your own bookings after you log in.",
+          "Only the website's editors, who log in to /admin. If you have an account on this website, you can also see your own reservations after logging in.",
       },
       { heading: 'How long it is kept' },
-      { paragraph: 'Until an editor deletes it.' },
+      {
+        paragraph: 'Until an editor deletes it.',
+      },
       { heading: 'Stopping spam' },
       {
         paragraph:
-          'When you send a form, the site keeps a scrambled code made from your internet (IP) address, for one hour, to stop anyone who sends forms too often. The address itself is not stored.',
+          'When you submit a form, the website stores a scrambled code made from your IP address for one hour to prevent too many requests. The IP address itself is not stored.',
       },
       { heading: 'Cookies' },
       {
         paragraph:
-          'This site sets cookies only for people who log in, such as an editor in /admin: one to keep them logged in, and one that remembers the look they chose for /admin.',
+          'The website uses cookies for people who log in, such as administrators, to keep them logged in and remember their administration panel preferences.',
       },
       { heading: 'A practice project' },
+      {
+        paragraph:
+          'Studio 24 is a fictional clothing store created for a university project.',
+      },
       { paragraph: MADE_UP_DATA_NOTICE },
     ]),
   },
@@ -190,7 +166,7 @@ function sameImage(stored: string | null | undefined, wanted: string): boolean {
 }
 
 /**
- * Adds the Campus Cycle example content that is missing, and leaves everything that exists alone.
+ * Adds the Studio 24 example content that is missing, and leaves everything that exists alone.
  * Returns how many records it created and how many it found already there.
  *
  * `env` is where it looks for VERCEL and BLOB_READ_WRITE_TOKEN (normally process.env; a test can pass
